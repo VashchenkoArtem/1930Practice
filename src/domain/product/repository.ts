@@ -1,4 +1,3 @@
-import type { Category } from "../category/entity.js";
 import type { Product, ProductWithCategory } from "./entity.ts";
 
 export interface CreateProductInput {
@@ -8,9 +7,9 @@ export interface CreateProductInput {
 	categoryId: number;
 }
 
-export interface ProductFilter{
-	take?: number,
-	categoryId?: number,
+export interface ProductFilter {
+	take?: number | undefined;
+	categoryId?: number | undefined;
 }
 
 export interface ProductRepository {

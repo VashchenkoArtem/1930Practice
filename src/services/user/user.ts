@@ -1,9 +1,11 @@
-import type {
-	AuthServiceDependencies,
-	UserService,
-} from "./user.types";
+import type { AuthServiceDependencies, UserService } from "./user.types";
 
-export function createAuthService({ users, sessions, passwords, tokens }: AuthServiceDependencies): UserService {
+export function createAuthService({
+	users,
+	sessions,
+	passwords,
+	tokens,
+}: AuthServiceDependencies): UserService {
 	return {
 		async register(input) {
 			const { email, password } = input;
@@ -20,10 +22,7 @@ export function createAuthService({ users, sessions, passwords, tokens }: AuthSe
 		async login(input) {
 			const { email, password } = input;
 			const user = await users.getByEmail(email.trim().toLowerCase());
-			if (
-				!user ||
-				!(await passwords.verify(user.hashPassword, password))
-			) {
+			if (!user || !(await passwords.verify(user.hashPassword, password))) {
 				throw new Error("Invalid credentials");
 			}
 

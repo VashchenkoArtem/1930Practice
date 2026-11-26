@@ -1,7 +1,6 @@
 import type { UserRepository } from "../domain/user/repository.js";
 import type { Database } from "../prisma/db.js";
 
-
 export function createAuthRepository(database: Database): UserRepository {
 	return {
 		async createUser(data) {

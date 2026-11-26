@@ -17,24 +17,28 @@ import { createAuthRouter } from "./transport/routers/auth";
 import { createCategoryRouter } from "./transport/routers/category";
 import { createProductRouter } from "./transport/routers/product";
 
-export function createContainer(config: Config){
-    const db = createDb(config.databaseUrl)
-    const users = createAuthRepository(db)
-    const sessions = createRefreshSessionRepository(db)
-    const passwords = createPasswordHasher(config.passwordPepper)
-    const tokens = createTokenService(config.jwt)
-    const auth = createAuthService({users, sessions, passwords, tokens})
-    const requireAuth = createRequireAuth(tokens)
-    
-    const productRouter = createProductRouter(createProductHandler(createProductService(createProductRepository(db))))
-    const categoryRouter = createCategoryRouter(createCategoryHandlers(createCategoryService(createCategoryRepository(db))))
-    const authRouter = createAuthRouter(createAuthHandler(auth), requireAuth)
+export function createContainer(config: Config) {
+	const db = createDb(config.databaseUrl);
+	const users = createAuthRepository(db);
+	const sessions = createRefreshSessionRepository(db);
+	const passwords = createPasswordHasher(config.passwordPepper);
+	const tokens = createTokenService(config.jwt);
+	const auth = createAuthService({ users, sessions, passwords, tokens });
+	const requireAuth = createRequireAuth(tokens);
 
-    return {
-        routers: {
-            productRouter,
-            categoryRouter,
-            authRouter
-        }
-    }
+	const productRouter = createProductRouter(
+		createProductHandler(createProductService(createProductRepository(db))),
+	);
+	const categoryRouter = createCategoryRouter(
+		createCategoryHandlers(createCategoryService(createCategoryRepository(db))),
+	);
+	const authRouter = createAuthRouter(createAuthHandler(auth), requireAuth);
+
+	return {
+		routers: {
+			productRouter,
+			categoryRouter,
+			authRouter,
+		},
+	};
 }

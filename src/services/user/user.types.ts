@@ -25,10 +25,10 @@ export interface UserTokens {
 	refreshToken: string;
 }
 export interface AuthServiceDependencies {
-	users: UserRepository, 
-	sessions: RefreshRepository,
-	passwords: PasswordHasher,
-	tokens: TokenService
+	users: UserRepository;
+	sessions: RefreshRepository;
+	passwords: PasswordHasher;
+	tokens: TokenService;
 }
 export interface UserService {
 	register: (input: AuthInput) => Promise<PublicUser>;

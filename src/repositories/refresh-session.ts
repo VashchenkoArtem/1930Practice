@@ -1,7 +1,6 @@
 import type { RefreshRepository } from "../domain/refresh-session/repository.js";
 import type { Database } from "../prisma/db.js";
 
-
 export function createRefreshSessionRepository(
 	database: Database,
 ): RefreshRepository {

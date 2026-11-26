@@ -1,3 +1,4 @@
+import { string } from "zod";
 import type { Product } from "../../../domain/product/entity.js";
 import type { ProductService } from "../../../services/products/products.types.js";
 import type { ProductHandler } from "./product.types.js";
@@ -7,30 +8,8 @@ export function createProductHandler(service: ProductService): ProductHandler {
 		async getAllProducts(req, res) {
 			const { take, categoryId } = req.query;
 
-			let takeNum: number | undefined;
-			let categoryIdNum: number | undefined;
-
-			if (take !== undefined) {
-				takeNum = Number(take);
-
-				if (!Number.isInteger(takeNum) || takeNum <= 0) {
-					res.status(400).json({
-						message: "Query parameter 'take' must be a positive integer!",
-					});
-					return;
-				}
-			}
-
-			if (categoryId !== undefined) {
-				categoryIdNum = Number(categoryId);
-
-				if (!Number.isInteger(categoryIdNum) || categoryIdNum <= 0) {
-					res.status(400).json({
-						message: "Query parameter 'categoryId' must be a positive integer!",
-					});
-					return;
-				}
-			}
+			let takeNum: number | undefined = Number(take);
+			let categoryIdNum: number | undefined = Number(categoryId);
 
 			const products = await service.getProducts(takeNum, categoryIdNum);
 
@@ -39,13 +18,6 @@ export function createProductHandler(service: ProductService): ProductHandler {
 
 		async getProductById(req, res) {
 			const productId = Number(req.params.id);
-
-			if (!Number.isInteger(productId) || productId <= 0) {
-				res.status(400).json({
-					message: "id must be a positive integer",
-				});
-				return;
-			}
 
 			const product = await service.findProduct(productId);
 
@@ -62,22 +34,6 @@ export function createProductHandler(service: ProductService): ProductHandler {
 		async createProduct(req, res) {
 			try {
 				const { name, price, image, categoryId } = req.body;
-
-				if (
-					typeof name !== "string" ||
-					!name.trim() ||
-					typeof price !== "number" ||
-					price <= 0 ||
-					typeof image !== "string" ||
-					!image.trim() ||
-					typeof categoryId !== "number" ||
-					categoryId <= 0
-				) {
-					res.status(422).json({
-						message: "Invalid product data",
-					});
-					return;
-				}
 				const createdProduct: Product | null = await service.createNewProduct({
 					name,
 					price,

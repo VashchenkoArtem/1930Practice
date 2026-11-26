@@ -3,9 +3,8 @@ import type {
 	UserService,
 	UserTokens,
 } from "../../../services/user/user.types";
+import { clearAuthCookies, setUserCookies } from "../../сookies/auth-cookies";
 import type { UserHandler } from "./user.types";
-import { clearAuthCookies, setUserCookies } from "../../сookies/auth-cookies"
-
 
 export function createAuthHandler(service: UserService): UserHandler {
 	return {
@@ -59,7 +58,7 @@ export function createAuthHandler(service: UserService): UserHandler {
 			try {
 				const token = req.cookies?.refreshToken;
 				await service.logout(typeof token === "string" ? token : undefined);
-				clearAuthCookies(res)
+				clearAuthCookies(res);
 				res.status(200).json("Logged out!");
 			} catch {
 				res.status(500).json("Internal server error");

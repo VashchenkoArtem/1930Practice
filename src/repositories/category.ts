@@ -1,7 +1,6 @@
 import type { CategoryRepository } from "../domain/category/repository.js";
 import type { Database } from "../prisma/db.js";
 
-
 export function createCategoryRepository(
 	database: Database,
 ): CategoryRepository {

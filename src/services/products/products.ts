@@ -6,7 +6,7 @@ export function createProductService(
 ): ProductService {
 	return {
 		async getProducts(take, categoryId) {
-			return repository.getAllProducts(take, categoryId);
+			return repository.getAllProducts({ take, categoryId });
 		},
 
 		async findProduct(id) {

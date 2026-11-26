@@ -1,5 +1,5 @@
 export const ROUTES = {
-    PRODUCTS: "/products",
-    CATEGORIES: "/categories",
-    AUTH: "/auth"
-}
+	PRODUCTS: "/products",
+	CATEGORIES: "/categories",
+	AUTH: "/auth",
+};
