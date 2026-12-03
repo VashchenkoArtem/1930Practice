@@ -1,3 +1,4 @@
+import { UnauthorizedError } from "../../shared/errors";
 import type { AuthServiceDependencies, UserService } from "./user.types";
 
 export function createAuthService({
@@ -23,7 +24,7 @@ export function createAuthService({
 			const { email, password } = input;
 			const user = await users.getByEmail(email.trim().toLowerCase());
 			if (!user || !(await passwords.verify(user.hashPassword, password))) {
-				throw new Error("Invalid credentials");
+				throw new UnauthorizedError();
 			}
 
 			const refreshToken = tokens.signRefreshToken(user.id);
@@ -50,11 +51,11 @@ export function createAuthService({
 				session.userId !== userId ||
 				session.expiresAt <= new Date()
 			) {
-				throw new Error("INVALID_REFRESH_TOKEN");
+				throw new UnauthorizedError();
 			}
 			const user = await users.getById(userId);
 			if (!user) {
-				throw new Error("INVALID_REFRESH_TOKEN");
+				throw new UnauthorizedError();
 			}
 			const newRefreshToken = tokens.signRefreshToken(user.id);
 			const isChanged = await sessions.rotate(
@@ -63,7 +64,7 @@ export function createAuthService({
 				new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
 			);
 			if (!isChanged) {
-				throw new Error("INVALID_REFRESH_TOKEN");
+				throw new UnauthorizedError();
 			}
 			return {
 				accessToken: tokens.signAccessToken(user.id),
@@ -78,7 +79,7 @@ export function createAuthService({
 			const user = await users.getById(userId);
 
 			if (!user) {
-				throw new Error("UNAUTHORIZED");
+				throw new UnauthorizedError();
 			}
 
 			return {

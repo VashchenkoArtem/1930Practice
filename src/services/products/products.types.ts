@@ -9,6 +9,6 @@ export interface CreateProductInput {
 
 export interface ProductService {
 	getProducts: (take?: number, categoryId?: number) => Promise<Product[]>;
-	findProduct: (id: number) => Promise<Product | null>;
-	createNewProduct: (data: CreateProductInput) => Promise<Product | null>;
+	findProduct: (id: number) => Promise<Product>;
+	createNewProduct: (data: CreateProductInput) => Promise<Product>;
 }

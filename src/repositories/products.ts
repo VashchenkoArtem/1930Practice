@@ -4,19 +4,28 @@ import type {
 	ProductRepository,
 } from "../domain/product/repository.js";
 import type { Database } from "../prisma/db.js";
+import { ConflictError, NotFoundError } from "../shared/errors.js";
 
 export function createProductRepository(database: Database): ProductRepository {
 	return {
 		async getAllProducts({ take, categoryId }) {
-			const query = database.orm.public.Product.where({ categoryId })
+			const query = database.orm.public.Product
+				.where({
+					...(categoryId !== undefined && !isNaN(categoryId) && {
+						categoryId,
+					}),
+				})
 				.include("category")
 				.orderBy((product) => product.id.asc());
 
-			if (!take) {
+			if (take === undefined || isNaN(take)) {
 				return query.all();
 			}
-			return await query.limit(take).all();
+
+			return query.limit(take).all();
 		},
+
+   
 
 		async createProduct(product) {
 			try {
@@ -29,13 +38,13 @@ export function createProductRepository(database: Database): ProductRepository {
 			} catch (error) {
 				if (error instanceof Error && "sqlState" in error) {
 					if (error.sqlState === "23505") {
-						throw new Error("PRODUCT_ALREADY_EXSISTS");
+						throw new ConflictError("Product");
 					}
 					if (
 						isStructuredError(error) &&
 						error.code === "ORM.RELATION_ROW_MISSING"
 					) {
-						throw new Error("CATEGORY_NOT_FOUND");
+						throw new NotFoundError("Category");
 					}
 				}
 				throw error;

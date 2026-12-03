@@ -8,8 +8,8 @@ export function createProductHandler(service: ProductService): ProductHandler {
 		async getAllProducts(req, res) {
 			const { take, categoryId } = req.query;
 
-			let takeNum: number | undefined = Number(take);
-			let categoryIdNum: number | undefined = Number(categoryId);
+			const takeNum = take ? Number(take) : undefined;
+			const categoryIdNum = categoryId ? Number(categoryId) : undefined;
 
 			const products = await service.getProducts(takeNum, categoryIdNum);
 
@@ -21,47 +21,20 @@ export function createProductHandler(service: ProductService): ProductHandler {
 
 			const product = await service.findProduct(productId);
 
-			if (!product) {
-				res.status(404).json({
-					message: "Product not found",
-				});
-				return;
-			}
-
 			res.status(200).json(product);
 		},
 
 		async createProduct(req, res) {
-			try {
-				const { name, price, image, categoryId } = req.body;
-				const createdProduct: Product | null = await service.createNewProduct({
-					name,
-					price,
-					image,
-					categoryId,
-				});
+			
+			const { name, price, image, categoryId } = req.body;
+			const createdProduct: Product = await service.createNewProduct({
+				name,
+				price,
+				image,
+				categoryId,
+			});
 
-				if (!createdProduct) {
-					res.status(409).json({
-						message: "Product already exists",
-					});
-					return;
-				}
-
-				res.status(201).json(createdProduct);
-			} catch (error) {
-				console.log(error);
-				if (error instanceof Error) {
-					if (error.message === "PRODUCT_ALREADY_EXSISTS") {
-						res.status(409).json({
-							message: "Product already exists",
-						});
-					}
-				}
-				res.status(500).json({
-					message: "Internal server error",
-				});
-			}
+			res.status(201).json(createdProduct);
 		},
 	};
 }

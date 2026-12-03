@@ -1,5 +1,6 @@
 import type { UserRepository } from "../domain/user/repository.js";
 import type { Database } from "../prisma/db.js";
+import { ConflictError } from "../shared/errors.js";
 
 export function createAuthRepository(database: Database): UserRepository {
 	return {
@@ -12,7 +13,7 @@ export function createAuthRepository(database: Database): UserRepository {
 					"sqlState" in error &&
 					error.sqlState === "23505"
 				) {
-					throw new Error("Email already exists");
+					throw new ConflictError("Email");
 				}
 				throw error;
 			}

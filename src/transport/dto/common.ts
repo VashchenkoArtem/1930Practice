@@ -2,6 +2,7 @@ import z from "zod";
 
 export interface ErrorResponse {
 	message: string;
+    errors?: ValidationIssue[]
 }
 export interface MessageResponse {
     message: string;
