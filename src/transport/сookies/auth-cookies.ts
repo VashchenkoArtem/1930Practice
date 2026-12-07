@@ -6,7 +6,7 @@ export function setUserCookies(res: Response, tokens: UserTokens) {
 	res.cookie(AUTH_COOKIE.ACCESS_TOKEN, tokens.accessToken, {
 		httpOnly: true,
 		sameSite: "lax",
-		maxAge: 15 * 60 * 1000,
+		maxAge: 15 * 1000,
 		path: "/",
 	});
 	res.cookie(AUTH_COOKIE.REFRESH_TOKEN, tokens.refreshToken, {

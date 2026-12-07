@@ -13,15 +13,38 @@ export function createRefreshSessionRepository(
 		async create(data) {
 			await database.orm.public.RefreshSession.create(data);
 		},
-		async rotate(oldHash, newHash, expiresAt) {
-			const updated = database.orm.public.RefreshSession.where({
-				tokenHash: oldHash,
-			}).update({
-				tokenHash: newHash,
-				expiresAt: expiresAt,
-			});
-			return updated !== null;
-		},
+async rotate(oldHash, newHash, expiresAt) {
+    console.log("OLD HASH:", oldHash);
+
+    const session = await database.orm.public.RefreshSession
+        .where({
+            tokenHash: oldHash,
+        })
+        .first();
+
+    console.log("SESSION BEFORE UPDATE:", session);
+
+    const updated = await database.orm.public.RefreshSession
+        .where({
+            tokenHash: oldHash,
+        })
+        .update({
+            tokenHash: newHash,
+            expiresAt,
+        });
+
+    console.log("UPDATE RESULT:", updated);
+
+    const newSession = await database.orm.public.RefreshSession
+        .where({
+            tokenHash: newHash,
+        })
+        .first();
+
+    console.log("SESSION AFTER UPDATE:", newSession);
+
+    return updated !== null;
+},
 		async deleteByHash(hash) {
 			await database.orm.public.RefreshSession.where({
 				tokenHash: hash,

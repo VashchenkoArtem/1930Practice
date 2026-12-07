@@ -27,6 +27,7 @@ export function createTokenService(options: TokenServiceOptions): TokenService {
 		},
 		verifyAccessToken(token: string): number {
 			try {
+				console.log(token)
 				const payload = jwt.verify(token, options.accessSecret, {
 					algorithms: ["HS256"],
 				});
@@ -36,6 +37,7 @@ export function createTokenService(options: TokenServiceOptions): TokenService {
 				const userId = Number(payload.sub);
 				return userId;
 			} catch (error) {
+				console.log(error)
 				throw new Error("INVALID_ACCESS_TOKEN");
 			}
 		},
