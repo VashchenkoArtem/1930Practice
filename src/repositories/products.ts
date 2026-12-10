@@ -8,21 +8,25 @@ import { ConflictError, NotFoundError } from "../shared/errors.js";
 
 export function createProductRepository(database: Database): ProductRepository {
 	return {
-		async getAllProducts({ take, categoryId }) {
-			const query = database.orm.public.Product
-				.where({
-					...(categoryId !== undefined && !isNaN(categoryId) && {
-						categoryId,
-					}),
-				})
+		async getAllProducts({ take = 2, offset = 0, categoryId }) {
+			const products = database.orm.public.Product
+			const filteredProducts = categoryId == undefined
+				? products
+				: products.where({ categoryId: categoryId})
+			
+			const data = await filteredProducts
 				.include("category")
-				.orderBy((product) => product.id.asc());
-
-			if (take === undefined || isNaN(take)) {
-				return query.all();
+				.orderBy((product) => product.id.asc())
+				.offset(offset)
+				.limit(take)
+				.all()
+			console.log(offset, take)
+			const { total } = await filteredProducts.aggregate((product) => ({
+				total: product.count()
+			}))
+			return {
+				data, total
 			}
-
-			return query.limit(take).all();
 		},
 
    

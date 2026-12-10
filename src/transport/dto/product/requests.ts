@@ -10,7 +10,8 @@ export const createProductSchema = z.object({
 export type CreateProductRequest = z.infer<typeof createProductSchema>
 
 export const productsQuerySchema = z.object({
-	take: z.coerce.number().min(1).positive().int().optional(),
+	take: z.coerce.number().min(1).positive().int().max(100).optional(),
+	page: z.coerce.number().int().positive().max(1000).optional(),
 	categoryId: z.number().positive().int().optional(),
 })
 

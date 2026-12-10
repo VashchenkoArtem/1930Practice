@@ -8,12 +8,18 @@ export interface CreateProductInput {
 }
 
 export interface ProductFilter {
-	take?: number | undefined;
-	categoryId?: number | undefined;
+	take?: number;
+	offset?: number;
+	categoryId?: number;
+}
+
+export interface ProductListResult {
+	data: ProductWithCategory[];
+	total: number;
 }
 
 export interface ProductRepository {
-	getAllProducts: (filter: ProductFilter) => Promise<ProductWithCategory[]>;
+	getAllProducts: (filter: ProductFilter) => Promise<ProductListResult>;
 	createProduct: (product: CreateProductInput) => Promise<Product>;
 	findProductById: (id: number) => Promise<ProductWithCategory | null>;
 	findProductByTitle: (name: string) => Promise<ProductWithCategory | null>;

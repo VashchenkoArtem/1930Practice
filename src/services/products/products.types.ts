@@ -1,4 +1,4 @@
-import type { Product } from "../../domain/product/entity.js";
+import type { Product, ProductWithCategory } from "../../domain/product/entity.js";
 
 export interface CreateProductInput {
 	name: string;
@@ -6,9 +6,25 @@ export interface CreateProductInput {
 	image: string;
 	categoryId: number;
 }
+export interface GetProductsInput {
+	take?: number;
+	categoryId?: number;
+	page?: number;
+}
+
+export interface ProductsPage {
+	data: ProductWithCategory[];
+	pagination: {
+		page: number;
+		take: number;
+		total: number;
+		totalPages: number;
+	};
+}
 
 export interface ProductService {
-	getProducts: (take?: number, categoryId?: number) => Promise<Product[]>;
+	getProducts: (input: GetProductsInput) => Promise<ProductsPage>;
 	findProduct: (id: number) => Promise<Product>;
 	createNewProduct: (data: CreateProductInput) => Promise<Product>;
 }
+

@@ -6,12 +6,8 @@ import type { ProductHandler } from "./product.types.js";
 export function createProductHandler(service: ProductService): ProductHandler {
 	return {
 		async getAllProducts(req, res) {
-			const { take, categoryId } = req.query;
-
-			const takeNum = take ? Number(take) : undefined;
-			const categoryIdNum = categoryId ? Number(categoryId) : undefined;
-
-			const products = await service.getProducts(takeNum, categoryIdNum);
+			const {take, categoryId, page} = req.query
+			const products = await service.getProducts({take, categoryId, page});
 
 			res.status(200).json(products);
 		},
