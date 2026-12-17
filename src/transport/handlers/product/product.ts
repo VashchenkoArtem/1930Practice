@@ -1,4 +1,3 @@
-import { string } from "zod";
 import type { Product } from "../../../domain/product/entity.js";
 import type { ProductService } from "../../../services/products/products.types.js";
 import type { ProductHandler } from "./product.types.js";

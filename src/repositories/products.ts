@@ -20,7 +20,7 @@ export function createProductRepository(database: Database): ProductRepository {
 				.offset(offset)
 				.limit(take)
 				.all()
-			console.log(offset, take)
+			
 			const { total } = await filteredProducts.aggregate((product) => ({
 				total: product.count()
 			}))
