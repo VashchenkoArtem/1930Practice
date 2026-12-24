@@ -14,10 +14,19 @@ model Category {
   name String @unique
 }
 
+enum Role{
+  @@type("pg/text@1")
+  USER="USER"
+  ADMIN="ADMIN"
+}
+
 model User {
   id     Int          @id @default(autoincrement())
   email  String @unique
   hashPassword  String
+  sessions RefreshSession[]
+  cart Cart?
+  role Role
 }
 
 model RefreshSession {

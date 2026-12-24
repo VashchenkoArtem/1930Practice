@@ -18,6 +18,7 @@ export function createAuthService({
 			return {
 				id: user.id,
 				email: user.email,
+				role: user.role
 			};
 		},
 		async login(input) {
@@ -37,6 +38,7 @@ export function createAuthService({
 				user: {
 					id: user.id,
 					email: user.email,
+					role: user.role
 				},
 				accessToken: tokens.signAccessToken(user.id),
 				refreshToken: refreshToken,
@@ -85,6 +87,7 @@ export function createAuthService({
 			return {
 				id: user.id,
 				email: user.email,
+				role: user.role
 			};
 		},
 	};

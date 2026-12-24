@@ -17,7 +17,8 @@ export function createApp(config: Config) {
 	);
 	app.use(cookieParser());
 	app.use(express.json({ limit: "100kb" }));
-
+	
+	app.use(ROUTES.DOCS, routers.docsRouter)
 	app.use(ROUTES.PRODUCTS, routers.productRouter);
 	app.use(ROUTES.CATEGORIES, routers.categoryRouter);
 	app.use(ROUTES.AUTH, routers.authRouter);

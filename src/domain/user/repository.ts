@@ -1,6 +1,6 @@
 import type { User } from "./entity";
 
-export type NewUser = Omit<User, "id">;
+export type NewUser = Omit<User, "id" | "role">;
 
 export interface UserRepository {
 	createUser: (data: NewUser) => Promise<User>;
